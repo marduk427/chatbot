@@ -1,26 +1,5 @@
 import tkinter as tk
-import random
-
-def get_reply(message):
-    message = message.lower()
-    if "hello" in message:
-        return "Hello there!"
-    elif "how are you" in message:
-        return "I'm doing great, thanks for asking!"
-    elif "lunar" in message:
-        return "Lunar! Great choice!"
-    elif "pizza" in message and "camping" in message:
-        return "Pizza and camping? That's the dream."
-    elif "camping" in message:
-        return "camping! I love camping!"
-    elif "joke" in message:
-        return "Why did the wizard bring string to the campsite? To tie up loose ends!"
-    elif "bye" in message:
-        return "See you later!"
-    elif "flip a coin" in message or "coin flip" in message:
-        return random.choice(["Heads!", "Tails!"])
-    else:
-        return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
+from brain import get_reply
 
 def send():
     message = entry.get()
