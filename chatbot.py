@@ -3,6 +3,7 @@ import json
 import os
 import datetime
 import time
+import requests
 from dog import Dog, Puppy
 from cat import Cat
 
@@ -66,6 +67,16 @@ def fahrenheit_to_celsius(fahrenheit):
 
 def celsius_to_fahrenheit(celsius):
     return celsius * 9 / 5 + 32
+def factorial(number):
+    if number <= 1:
+        return 1
+    return number * factorial(number - 1)
+def fibonacci(number):
+    if number == 0:
+        return 0
+    elif number == 1:
+        return 1
+    return fibonacci(number - 1) + fibonacci(number - 2)
 
 dog = Dog("buddy")
 puppy = Puppy("spot")
@@ -187,6 +198,10 @@ while True:
         print("Bot: Say 'teach puppy [trick]' to teach Spot a new trick. For example: teach puppy sit")
         print("Bot: Say 'puppy tricks' to see what tricks Spot knows.")
         print("Bot: Say 'cat meow to make whiskers meow.'")
+        print("Bot: Say 'factorial [number]' to get the factorial of a number.")
+        print("Bot: Say 'fib [number]' to get the nth Fibonacci number.")
+        print("Bot: Say 'joke online' to get a random joke from the internet.")
+        print("Bot: Say 'fact online' to get a random fact from the internet.")
         print("Bot: Say 'bye' to quit.")
     elif "8 ball" in message:
         print("Bot:", random.choice(answers))
@@ -670,6 +685,37 @@ while True:
                 print("Bot:", number, "-", word)
         else:
             print("Bot: No words found.")
+    elif message.startswith("factorial "):
+        parts = message.split()
+        try:
+            number = int(parts[1])
+        except (ValueError, IndexError):
+            print("Bot: Try it like this: factorial 5")
+        else:
+            print(f"Bot: {number}! = {factorial(number)}")
+    elif message.startswith("fib "):
+        parts = message.split()
+        try:
+            number = int(parts[1])
+        except (ValueError, IndexError):
+            print("Bot: Try it like thise: fib 7")
+        else:
+            print(f"Bot: fib({(number)}) = {fibonacci(number)}")
+    elif message == "joke online":
+        try:
+            reply = requests.get("https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode", timeout=5)
+            data = reply.json()
+            print("Bot:", data["setup"])
+            print("Bot:", data["delivery"])
+        except requests.RequestException:
+            print("Bot: Couldn't reach the joke site.")
+    elif message == "fact online":
+        try:
+            reply = requests.get("https://uselessfacts.jsph.pl/api/v2/facts/random", timeout=5)
+            data = reply.json()
+            print("Bot:", data["text"])
+        except requests.RequestException:
+            print("Bot: Couldn't reach the fact site.")
     elif "hello" in message:
         print("Bot: Hello there!")
         if name:
