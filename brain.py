@@ -1,5 +1,18 @@
 import random
 import datetime
+import random
+import datetime
+import json
+import os
+
+name = ""
+if os.path.exists("window_memory.json"):
+    with open("window_memory.json", "r") as file:
+        name = json.load(file).get("name", "")
+
+def save_name():
+    with open("window_memory.json", "w") as file:
+        json.dump({"name": name}, file)
 
 def get_reply(message):
     message = message.lower()
@@ -56,5 +69,14 @@ def get_reply(message):
         return str(text[::-1])
     elif message == "help":
         return "Here's what I can do:\n- Say hello\n- Ask how are you\n- Magic 8 ball [question]\n- Joke\n- Flip a coin\n- Roll a die\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Bye"
+    elif "my name is" in message:
+        global name
+        name = message.split("my name is")[-1].strip()
+        save_name()
+        return "Nice to meet you, " + name.title() + "!"
+    elif "what is my name" in message:
+        if name:
+            return "Your name is " + name.title()
+        return "You haven't told me yet!"
     else:
         return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
