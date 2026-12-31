@@ -2,6 +2,7 @@ import random
 import datetime
 import json
 import os
+import requests
 
 name = ""
 favorite_game = ""
@@ -83,6 +84,26 @@ def get_reply(message):
             random.shuffle(todos)
             save_memory()
             return("Shuffled! Say 'show todos' to see the new order.")
+    elif message == "joke online":
+        try:
+            reply = requests.get("https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode", timeout=5)
+            if reply.status_code == 200:
+                data = reply.json()
+                if "setup" in data and "delivery" in data:
+                    return f"{data['setup']} ... {data['delivery']}"
+        except (requests.RequestException, KeyError, ValueError):
+            return("Couldn't reach the joke site.")
+        return "Sorry, I couldn't find a joke right now."
+    elif message == "fact online":
+            try:
+                reply = requests.get("https://uselessfacts.jsph.pl/api/v2/facts/random", timeout=5)
+                if reply.status_code == 200:
+                    data = reply.json()
+                    if "text" in data:
+                        return f"{data['text']}"
+            except (requests.RequestException, KeyError, ValueError):
+                return("Couldn't reach the fact site.")
+            return "Sorry, I couldn't find a fact right now."
     elif message in learned:
         return learned[message]
     elif "hello" in message:
@@ -169,7 +190,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello\n- Ask how are you\n- Magic 8 ball [question]\n- Joke\n- Flip a coin\n- Roll a die\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Bye"
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / fact online\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye"
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
