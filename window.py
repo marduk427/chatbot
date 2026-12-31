@@ -17,14 +17,23 @@ def clear_chat():
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
-
 window.configure(bg="darkblue")
 
-chat = tk.Text(window, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled")
-chat.pack()
+chat_frame = tk.Frame(window, bg="darkblue")
+chat_frame.pack()
+
+scrollbar = tk.Scrollbar(chat_frame)
+scrollbar.pack(side="right", fill="y")
+
+
+chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set)
+chat.pack(side="left")
+
+scrollbar.config(command=chat.yview)
 
 entry = tk.Entry(window, width=40, font=("Arial", 12))
 entry.pack()
+entry.focus()
 
 button_frame = tk.Frame(window, bg="darkblue")
 button_frame.pack()
