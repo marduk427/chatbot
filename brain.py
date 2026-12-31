@@ -7,9 +7,8 @@ name = ""
 favorite_game = ""
 favorite_food = ""
 favorite_campground = ""
-question = ""
-answer =  ""
 learned = {}
+todos = []
 wins = 0
 losses = 0
 secret_number = 0
@@ -24,13 +23,12 @@ if os.path.exists("window_memory.json"):
     favorite_campground = memory.get("favorite_campground", "")
     wins = memory.get("wins", 0)
     losses = memory.get("losses", 0)
-    question = memory.get("question", "")
-    answer = memory.get("answer", "")
     learned = memory.get("learned", {})
+    todos = memory.get("todos",[])
 
 def save_memory():
     with open("window_memory.json", "w") as file:
-        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses, "question": question, "answer": answer, "learned": learned}, file)
+        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses,"learned": learned, "todos": todos}, file)
 
 def get_reply(message):
     global name, favorite_game, favorite_food, favorite_campground, wins, losses, secret_number, guesses
@@ -51,6 +49,40 @@ def get_reply(message):
             save_memory()
             return "Got it! I'll remember that."
         return "Try it like this: teach hello there = hi, Jerry!"
+    elif message.startswith("add todo "):
+        task = message[9:]
+        todos.append(task)
+        save_memory()
+        return "Added:" + task
+    elif message == "show todos":
+        if not todos:
+            return "Your to-do list is empty!"
+        lines = ["Your to-do list:"]
+        for number, task in enumerate(todos, 1):
+            lines.append(f"{number}. {task}")
+        return "\n".join(lines)
+    elif message == "clear todos":
+        todos.clear()
+        save_memory()
+        return "To-do list cleared!"
+    elif message.startswith("remove todo "):
+        try:
+            number = int(message[12:])
+        except ValueError:
+            return "Try it like this: remove todo 1"
+        if 1 <= number <= len(todos):
+            removed = todos.pop(number - 1)
+            save_memory()
+            return "removed: " + removed
+        return "There's no todo number " + str(number)
+    elif message == "sort todos":
+            todos.sort()
+            save_memory()
+            return("Sorted! Say 'show todos' to see them.")
+    elif message == "shuffle todos":
+            random.shuffle(todos)
+            save_memory()
+            return("Shuffled! Say 'show todos' to see the new order.")
     elif message in learned:
         return learned[message]
     elif "hello" in message:
