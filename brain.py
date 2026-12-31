@@ -7,6 +7,8 @@ name = ""
 favorite_game = ""
 favorite_food = ""
 favorite_campground = ""
+wins = 0
+losses= 0
 if os.path.exists("window_memory.json"):
     with open("window_memory.json", "r") as file:
         memory = json.load(file)
@@ -14,13 +16,15 @@ if os.path.exists("window_memory.json"):
     favorite_game = memory.get("favorite_game", "")
     favorite_food = memory.get("favorite_food", "")
     favorite_campground = memory.get("favorite_campground", "")
+    wins = memory.get("wins", 0)
+    losses = memory.get("losses", 0)
 
 def save_memory():
     with open("window_memory.json", "w") as file:
-        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground}, file)
+        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses}, file)
 
 def get_reply(message):
-    global name, favorite_game, favorite_food, favorite_campground
+    global name, favorite_game, favorite_food, favorite_campground, wins, losses
     message = message.lower()
     if "hello" in message:
         return "Hello there!"
@@ -107,5 +111,33 @@ def get_reply(message):
         return str(text[::-1])
     elif message == "help":
         return "Here's what I can do:\n- Say hello\n- Ask how are you\n- Magic 8 ball [question]\n- Joke\n- Flip a coin\n- Roll a die\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Bye"
+    elif message == "what do you know about me":
+        lines = ["here's what I know about you:"]
+        if name:
+            lines.append("- Your name is " + name.title())
+        if favorite_game:
+            lines.append("- Your favorite game is " + favorite_game.title())
+        if favorite_food:
+            lines.append("- Your favorite food is " + favorite_food)
+        if favorite_campground:
+            lines.append("- Your favorite campground is " + favorite_campground.title())
+        if len(lines) == 1:
+            return "I don't know anything about you yet!"
+        return "\n".join(lines)
+    elif message in ["rock", "paper", "scissors"]:
+        bot_choice = random.choice(["rock", "paper", "scissors"])
+        if message == bot_choice:
+            result = "It's a tie!"
+        elif (message == "rock" and bot_choice == "scissors") or (message == "paper" and bot_choice == "rock") or (message == "scissors" and bot_choice == "paper"):
+            result = "You win!"
+            wins += 1
+        else:
+            result = "I win!"
+            losses += 1
+        save_memory()
+        return f"I chose {bot_choice}. {result} Score: you {wins}, me {losses}"
+    elif message == "score":
+        return f"Score: you {wins}, me {losses}"
+
     else:
         return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
