@@ -1,25 +1,63 @@
 import random
 import datetime
-import random
-import datetime
 import json
 import os
 
 name = ""
+favorite_game = ""
+favorite_food = ""
+favorite_campground = ""
 if os.path.exists("window_memory.json"):
     with open("window_memory.json", "r") as file:
-        name = json.load(file).get("name", "")
+        memory = json.load(file)
+    name = memory.get("name", "")
+    favorite_game = memory.get("favorite_game", "")
+    favorite_food = memory.get("favorite_food", "")
+    favorite_campground = memory.get("favorite_campground", "")
 
-def save_name():
+def save_memory():
     with open("window_memory.json", "w") as file:
-        json.dump({"name": name}, file)
+        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground}, file)
 
 def get_reply(message):
+    global name, favorite_game, favorite_food, favorite_campground
     message = message.lower()
     if "hello" in message:
         return "Hello there!"
     elif "how are you" in message:
         return "I'm doing great, thanks for asking!"
+    elif "my name is" in message:
+        name = message.split("my name is")[-1].strip()
+        save_memory()
+        return "Nice to meet you, " + name.title() + "!"
+    elif "what is my name" in message:
+        if name:
+            return "Your name is " + name.title()
+        return "You haven't told me yet!"
+    elif "my favorite game is" in message:
+        favorite_game = message.split("my favorite game is")[-1].strip()
+        save_memory()
+        return "Oh, your favorite game is " + favorite_game.title() + "! That sounds fun!"
+    elif "what is my favorite game" in message:
+        if favorite_game:
+            return "Your favorite game is " + favorite_game.title()
+        return "You haven't told me your favorite game yet!"
+    elif "my favorite food is" in message:
+        favorite_food = message.split("my favorite food is")[-1].strip()
+        save_memory()
+        return "Oh, your favorite food is " + favorite_food + "! That sounds delicious!"
+    elif "what is my favorite food" in message:
+        if favorite_food:
+            return "Your favorite food is " + favorite_food
+        return "You haven't told me your favorite food yet"
+    elif "my favorite campground is" in message:
+        favorite_campground = message.split("my favorite campground is")[-1].strip()
+        save_memory()
+        return "Oh, your favorite campground is " + favorite_campground.title() + "! That sounds like a great place to visit!"
+    elif "what is my favorite campground" in message:
+        if favorite_campground:
+            return "your favorite campground is " + favorite_campground.title()
+        return "You have not told me your favorite campground yet"
     elif "lunar" in message:
         return "Lunar! Great choice!"
     elif "pizza" in message and "camping" in message:
@@ -69,14 +107,5 @@ def get_reply(message):
         return str(text[::-1])
     elif message == "help":
         return "Here's what I can do:\n- Say hello\n- Ask how are you\n- Magic 8 ball [question]\n- Joke\n- Flip a coin\n- Roll a die\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Bye"
-    elif "my name is" in message:
-        global name
-        name = message.split("my name is")[-1].strip()
-        save_name()
-        return "Nice to meet you, " + name.title() + "!"
-    elif "what is my name" in message:
-        if name:
-            return "Your name is " + name.title()
-        return "You haven't told me yet!"
     else:
         return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
