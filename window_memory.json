@@ -1,1 +1,1 @@
-{"name": "jerry", "favorite_game": "lunar", "favorite_food": "pizza", "favorite_campground": "cooper creek", "wins": 2, "losses": 2}
+{"name": "jerry", "favorite_game": "lunar", "favorite_food": "pizza", "favorite_campground": "cooper creek", "wins": 2, "losses": 2, "question": "", "answer": "", "learned": {"hello there": "hi, jerry!"}}

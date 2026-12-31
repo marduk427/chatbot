@@ -7,8 +7,14 @@ name = ""
 favorite_game = ""
 favorite_food = ""
 favorite_campground = ""
+question = ""
+answer =  ""
+learned = {}
 wins = 0
-losses= 0
+losses = 0
+secret_number = 0
+guesses = 0
+
 if os.path.exists("window_memory.json"):
     with open("window_memory.json", "r") as file:
         memory = json.load(file)
@@ -18,15 +24,36 @@ if os.path.exists("window_memory.json"):
     favorite_campground = memory.get("favorite_campground", "")
     wins = memory.get("wins", 0)
     losses = memory.get("losses", 0)
+    question = memory.get("question", "")
+    answer = memory.get("answer", "")
+    learned = memory.get("learned", {})
 
 def save_memory():
     with open("window_memory.json", "w") as file:
-        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses}, file)
+        json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses, "question": question, "answer": answer, "learned": learned}, file)
 
 def get_reply(message):
-    global name, favorite_game, favorite_food, favorite_campground, wins, losses
+    global name, favorite_game, favorite_food, favorite_campground, wins, losses, secret_number, guesses
     message = message.lower()
-    if "hello" in message:
+    if message.startswith("forget learned "):
+        question = message[15:]
+        removed = learned.pop(question, None)
+        if removed is not None:
+            save_memory()
+            return f"Forgotten '{question}'"
+        else:
+            return "I never learned that one."
+    elif message.startswith("teach "):
+        rest = message[6:]
+        if "=" in rest:
+            question, answer = rest.split("=", 1)
+            learned[question.strip()] = answer.strip()
+            save_memory()
+            return "Got it! I'll remember that."
+        return "Try it like this: teach hello there = hi, Jerry!"
+    elif message in learned:
+        return learned[message]
+    elif "hello" in message:
         return "Hello there!"
     elif "how are you" in message:
         return "I'm doing great, thanks for asking!"
@@ -124,6 +151,14 @@ def get_reply(message):
         if len(lines) == 1:
             return "I don't know anything about you yet!"
         return "\n".join(lines)
+    elif message == "show learned":
+        lines = ["here's what I have learned:"]
+        if learned:
+            for question, answer in learned.items():
+                lines.append(f"- {question.strip()} = {answer.strip()}")
+        if len(lines) == 1:
+            return "I haven't learned anything yet!"
+        return "\n".join(lines)
     elif message in ["rock", "paper", "scissors"]:
         bot_choice = random.choice(["rock", "paper", "scissors"])
         if message == bot_choice:
@@ -138,6 +173,19 @@ def get_reply(message):
         return f"I chose {bot_choice}. {result} Score: you {wins}, me {losses}"
     elif message == "score":
         return f"Score: you {wins}, me {losses}"
+    elif "guessing game" in message:
+        secret_number = random.randint(1, 20)
+        guesses = 0
+        return "I'm thinking of a number between 1 and 20. Take a guess!"
+    elif secret_number != 0 and message.isdigit():
+        guesse = int(message)
+        guesses += 1
+        if guesse < secret_number:
+            return "Higher!"
+        elif guesse > secret_number:
+            return "Lower!"
+        secret_number = 0
+        return f"You got it in {guesses} guesses!"
 
     else:
         return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
