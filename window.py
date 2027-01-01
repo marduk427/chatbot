@@ -90,6 +90,15 @@ chat.config(state="normal")
 chat.insert(tk.END, "Bot " + get_greeting() + "\n")
 chat.config(state="disabled")
 
+import os
+if os.path.exists("chat_log.txt"):
+    with open("chat_log.txt", "r") as file:
+        old = file.read()
+    chat.config(state="normal")
+    chat.insert(tk.END, old)
+    chat.config(state="disabled")
+    chat.see(tk.END)
+
 entry = tk.Entry(window, width=40, font=("Arial", 12))
 entry.pack(fill="x", padx=5)
 entry.focus()
