@@ -104,6 +104,17 @@ def get_reply(message):
             except (requests.RequestException, KeyError, ValueError):
                 return("Couldn't reach the fact site.")
             return "Sorry, I couldn't find a fact right now."
+    elif message.startswith("pick "):
+        options = message[5:].split(",")
+        options = [option.strip() for option in options if option.strip()]
+        if len(options) < 2:
+            return "Please provide at least two options separated by commas."
+        return "I pick: " + random.choice(options)
+    elif message.startswith("shout"):
+        text = message.replace("shout", "").strip()
+        if not text:
+            return "What do you want me to shout?"
+        return text.upper() + "!!!"
     elif message in learned:
         return learned[message]
     elif "hello" in message:
@@ -190,7 +201,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n"
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]"
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
