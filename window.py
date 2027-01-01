@@ -26,16 +26,16 @@ def send():
     entry.delete(0, tk.END)
     chat.see(tk.END)
     window.after(random.randint(400, 1200), lambda: show_reply(message))
-    
-def clear_chat():
-    chat.config(state="normal")
-    chat.delete("1.0", tk.END)
-    chat.config(state="disabled")
 
 def get_greeting():
     if name:
         return "Welcome back, " + name.title() + "! Type 'help' to see what I can do."
     return "Hello! Type 'help' to see what I can do."
+    
+def clear_chat():
+    chat.config(state="normal")
+    chat.delete("1.0", tk.END)
+    chat.config(state="disabled")
 
 def save_chat():
     text = chat.get("1.0", tk.END)
@@ -92,18 +92,20 @@ chat.pack(side="left", fill="both", expand=True)
 
 scrollbar.config(command=chat.yview)
 
-chat.config(state="normal")
-chat.insert(tk.END, "Bot " + get_greeting() + "\n")
-chat.config(state="disabled")
-
 import os
+old = ""
 if os.path.exists("chat_log.txt"):
     with open("chat_log.txt", "r") as file:
         old = file.read()
+if old.strip():
     chat.config(state="normal")
     chat.insert(tk.END, old)
     chat.config(state="disabled")
-    chat.see(tk.END)
+else:
+    chat.config(state="normal")
+    chat.insert(tk.END, "Bot: " + get_greeting() + "\n")
+    chat.config(state="disabled")
+chat.see(tk.END)
 
 entry = tk.Entry(window, width=40, font=("Arial", 12))
 entry.pack(fill="x", padx=5)
@@ -117,7 +119,7 @@ file_menu = tk.Menu(menu_bar, tearoff=0)
 file_menu.add_command(label="Save Chat", command=save_chat)
 file_menu.add_command(label="Clear Chat", command=clear_chat)
 file_menu.add_separator()
-file_menu.add_command(label="Exit", command=window.destroy)
+file_menu.add_command(label="Exit", command=on_close)
 menu_bar.add_cascade(label="File", menu=file_menu)
 help_menu = tk.Menu(menu_bar, tearoff=0)
 help_menu.add_command(label="Help", command=lambda: show_reply("help"))
