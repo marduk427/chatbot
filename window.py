@@ -28,6 +28,7 @@ def get_greeting():
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
+window.geometry("520x480")
 window.configure(bg="darkblue")
 
 chat_frame = tk.Frame(window, bg="darkblue")
@@ -37,7 +38,7 @@ scrollbar = tk.Scrollbar(chat_frame)
 scrollbar.pack(side="right", fill="y")
 
 
-chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set)
+chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set, wrap="word")
 chat.pack(side="left")
 
 scrollbar.config(command=chat.yview)
