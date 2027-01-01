@@ -4,14 +4,17 @@ from brain import get_reply
 from brain import name
 
 last_message = ""
+history = []
+history_index = 0
 
 
 def send():
-    global last_message
+    global last_message, history, history_index
     message = entry.get()
     if not message.strip():
         return
-    last_message = message
+    history.append(message)
+    history_index = len(history)
     chat.config(state="normal")
     now = datetime.datetime.now().strftime("%I:%M %p")
     chat.insert(tk.END, "[" + now + "] ", "time")
@@ -41,8 +44,11 @@ def save_chat():
         file.write(text)
 
 def recall(event):
-    entry.delete(0, tk.END)
-    entry.insert(0, last_message)
+    global history_index
+    if history_index > 0:
+        history_index -= 1
+        entry.delete(0, tk.END)
+        entry.insert(0, history[history_index])
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
