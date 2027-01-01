@@ -69,6 +69,12 @@ def show_reply(message):
     chat.config(state="disabled")
     chat.see(tk.END)
 
+def on_close():
+    save_chat()
+    window.destroy()
+
+
+
 window = tk.Tk()
 window.title("Jerry's Chatbot")
 window.geometry("520x480")
@@ -137,4 +143,6 @@ chat.tag_config("time", foreground="gray")
 entry.bind("<Return>", lambda event: send())
 entry.bind("<Up>", recall)
 entry.bind("<Down>", recall)
+
+window.protocol("WM_DELETE_WINDOW", on_close)
 window.mainloop()
