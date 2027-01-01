@@ -84,7 +84,7 @@ def get_reply(message):
             random.shuffle(todos)
             save_memory()
             return("Shuffled! Say 'show todos' to see the new order.")
-    elif message == "joke online":
+    elif message == "joke online" or message == "online joke":
         try:
             reply = requests.get("https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode", timeout=5)
             if reply.status_code == 200:
@@ -94,7 +94,7 @@ def get_reply(message):
         except (requests.RequestException, KeyError, ValueError):
             return("Couldn't reach the joke site.")
         return "Sorry, I couldn't find a joke right now."
-    elif message == "fact online":
+    elif message == "fact online" or message == "online fact":
             try:
                 reply = requests.get("https://uselessfacts.jsph.pl/api/v2/facts/random", timeout=5)
                 if reply.status_code == 200:

@@ -30,20 +30,25 @@ def get_greeting():
         return "Welcome back, " + name.title() + "! Type 'help' to see what I can do."
     return "Hello! Type 'help' to see what I can do."
 
+def save_chat():
+    text = chat.get("1.0", tk.END)
+    with open("chat_log.txt", "w") as file:
+        file.write(text)
+
 window = tk.Tk()
 window.title("Jerry's Chatbot")
 window.geometry("520x480")
 window.configure(bg="darkblue")
 
 chat_frame = tk.Frame(window, bg="darkblue")
-chat_frame.pack()
+chat_frame.pack(fill="both", expand=True)
 
 scrollbar = tk.Scrollbar(chat_frame)
 scrollbar.pack(side="right", fill="y")
 
 
 chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set, wrap="word")
-chat.pack(side="left")
+chat.pack(side="left", fill="both", expand=True)
 
 scrollbar.config(command=chat.yview)
 
@@ -52,7 +57,7 @@ chat.insert(tk.END, "Bot " + get_greeting() + "\n")
 chat.config(state="disabled")
 
 entry = tk.Entry(window, width=40, font=("Arial", 12))
-entry.pack()
+entry.pack(fill="x", padx=5)
 entry.focus()
 
 button_frame = tk.Frame(window, bg="darkblue")
@@ -63,6 +68,9 @@ button.pack(side="left", padx=5)
 
 clear_button = tk.Button(button_frame, text="Clear", command=clear_chat, bg="red", font=("Arial", 12))
 clear_button.pack(side="left", padx=5)
+
+save_button = tk.Button(button_frame, text="Save", command=save_chat, bg="green", font=("Arial", 12))
+save_button.pack(side="left", padx=5)
 
 chat.tag_config("you", foreground="gold")
 chat.tag_config("bot", foreground="lightblue")
