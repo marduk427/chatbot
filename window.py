@@ -45,10 +45,21 @@ def save_chat():
 
 def recall(event):
     global history_index
-    if history_index > 0:
-        history_index -= 1
+    if not history:
+        return
+    if event.keysym == "Up":
+        if history_index > 0:
+            history_index -= 1
         entry.delete(0, tk.END)
         entry.insert(0, history[history_index])
+    elif event.keysym == "Down":
+        if history_index < len(history) - 1:
+            history_index += 1
+            entry.delete(0, tk.END)
+            entry.insert(0, history[history_index])
+        else:
+            history_index = len(history)
+            entry.delete(0, tk.END)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -93,4 +104,5 @@ chat.tag_config("time", foreground="gray")
 
 entry.bind("<Return>", lambda event: send())
 entry.bind("<Up>", recall)
+entry.bind("<Down>", recall)
 window.mainloop()
