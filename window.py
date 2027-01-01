@@ -3,10 +3,15 @@ import datetime
 from brain import get_reply
 from brain import name
 
+last_message = ""
+
+
 def send():
+    global last_message
     message = entry.get()
     if not message.strip():
         return
+    last_message = message
     chat.config(state="normal")
     now = datetime.datetime.now().strftime("%I:%M %p")
     chat.insert(tk.END, "[" + now + "] ", "time")
@@ -34,6 +39,10 @@ def save_chat():
     text = chat.get("1.0", tk.END)
     with open("chat_log.txt", "w") as file:
         file.write(text)
+
+def recall(event):
+    entry.delete(0, tk.END)
+    entry.insert(0, last_message)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -77,4 +86,5 @@ chat.tag_config("bot", foreground="lightblue")
 chat.tag_config("time", foreground="gray")
 
 entry.bind("<Return>", lambda event: send())
+entry.bind("<Up>", recall)
 window.mainloop()
