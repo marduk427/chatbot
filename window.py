@@ -9,14 +9,16 @@ history = []
 history_index = 0
 font_size = 12
 dark = True
+typing = False
 
 
 def send():
-    global history, history_index
+    global history, history_index, typing
     message = entry.get()
     if not message.strip():
         return
     history.append(message)
+    typing = True
     history_index = len(history)
     chat.config(state="normal")
     now = datetime.datetime.now().strftime("%I:%M %p")
@@ -63,6 +65,8 @@ def recall(event):
             history_index = len(history)
             entry.delete(0, tk.END)
 def show_reply(message):
+    global typing
+    typing = False
     chat.config(state="normal")
     now = datetime.datetime.now().strftime("%I:%M %p")
     date = datetime.datetime.now().strftime("%Y-%m-%d")
@@ -109,6 +113,8 @@ def tick():
     now = datetime.datetime.now().strftime("%I:%M:%S %p")
     status.config(text="Ready - " + now)
     window.after(1000, tick)
+    if typing:
+        status.config(text="Bot is typing... " + now)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
