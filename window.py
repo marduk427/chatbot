@@ -1,5 +1,6 @@
 import tkinter as tk
 from brain import get_reply
+from brain import name
 
 def send():
     message = entry.get()
@@ -14,6 +15,10 @@ def clear_chat():
     chat.config(state="normal")
     chat.delete("1.0", tk.END)
     chat.config(state="disabled")
+def get_greeting():
+    if name:
+        return "Welcome back, " + name.title() + "! Type 'help' to see what I can do."
+    return "Hello! Type 'help' to see what I can do."
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -30,6 +35,10 @@ chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("A
 chat.pack(side="left")
 
 scrollbar.config(command=chat.yview)
+
+chat.config(state="normal")
+chat.insert(tk.END, "Bot " + get_greeting() + "\n")
+chat.config(state="disabled")
 
 entry = tk.Entry(window, width=40, font=("Arial", 12))
 entry.pack()
