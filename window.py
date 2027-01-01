@@ -28,6 +28,7 @@ def send():
     entry.delete(0, tk.END)
     chat.see(tk.END)
     window.after(random.randint(400, 1200), lambda: show_reply(message))
+    status.config(text="Bot is typing...")
 
 def get_greeting():
     if name:
@@ -70,6 +71,7 @@ def show_reply(message):
     chat.insert(tk.END, get_reply(message) + "\n")
     chat.config(state="disabled")
     chat.see(tk.END)
+    status.config(text="Ready")
 
 def on_close():
     save_chat()
@@ -111,7 +113,6 @@ chat_frame.pack(fill="both", expand=True)
 
 scrollbar = tk.Scrollbar(chat_frame)
 scrollbar.pack(side="right", fill="y")
-
 
 chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set, wrap="word")
 chat.pack(side="left", fill="both", expand=True)
@@ -180,6 +181,9 @@ chat.tag_config("time", foreground="gray")
 entry.bind("<Return>", lambda event: send())
 entry.bind("<Up>", recall)
 entry.bind("<Down>", recall)
+
+status = tk.Label(window, text="Ready", bg="darkblue", fg="white", anchor="w")
+status.pack(fill="x")
 
 window.protocol("WM_DELETE_WINDOW", on_close)
 window.mainloop()
