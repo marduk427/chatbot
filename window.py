@@ -8,6 +8,7 @@ from brain import name
 history = []
 history_index = 0
 font_size = 12
+dark = True
 
 
 def send():
@@ -76,9 +77,10 @@ def on_close():
 
 def bigger_font():
     global font_size
-    font_size += 1
-    chat.config(font=("Arial", font_size))
-    entry.config(font=("Arial", font_size))
+    if font_size < 24:
+        font_size += 1
+        chat.config(font=("Arial", font_size))
+        entry.config(font=("Arial", font_size))
 
 def smaller_font():
     global font_size
@@ -87,7 +89,17 @@ def smaller_font():
         chat.config(font=("Arial", font_size))
         entry.config(font=("Arial", font_size))
 
-
+def toggle_theme():
+    global dark
+    dark = not dark
+    if dark:
+        window.configure(bg="darkblue")
+        chat.config(bg="black", fg="white")
+        button_frame.configure(bg="darkblue")
+    else:
+        window.configure(bg="lightgray")
+        chat.config(bg="white", fg="black")
+        button_frame.configure(bg="lightgray")
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -157,6 +169,9 @@ bigger_button.pack(side="left", padx=5)
 
 smaller_button = tk.Button(button_frame, text="A-", command=smaller_font, bg="gold", font=("Arial", 12))
 smaller_button.pack(side="left", padx=5)
+
+theme_button = tk.Button(button_frame, text="Theme", command=toggle_theme, bg="cyan", font=("Arial", 12))
+theme_button.pack(side="left", padx=5)
 
 chat.tag_config("you", foreground="gold")
 chat.tag_config("bot", foreground="lightblue")
