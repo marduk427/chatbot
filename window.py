@@ -3,13 +3,12 @@ import datetime
 from brain import get_reply
 from brain import name
 
-last_message = ""
 history = []
 history_index = 0
 
 
 def send():
-    global last_message, history, history_index
+    global history, history_index
     message = entry.get()
     if not message.strip():
         return
@@ -17,11 +16,12 @@ def send():
     history_index = len(history)
     chat.config(state="normal")
     now = datetime.datetime.now().strftime("%I:%M %p")
-    chat.insert(tk.END, "[" + now + "] ", "time")
+    date = datetime.datetime.now().strftime("%Y-%m-%d")
+    chat.insert(tk.END, "[" + date + " " + now + "] ", "time")
     chat.insert(tk.END, "You: ", "you")
     chat.insert(tk.END, message + "\n")
     bot_reply = get_reply(message)
-    chat.insert(tk.END, "[" + now + "] ", "time")
+    chat.insert(tk.END, "[" + date + " " + now + "] ", "time")
     chat.insert(tk.END, "Bot: ", "bot")
     chat.insert(tk.END, bot_reply + "\n")
     chat.config(state="disabled")

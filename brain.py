@@ -239,12 +239,16 @@ def get_reply(message):
             return "Lower!"
         secret_number = 0
         return f"You got it in {guesses} guesses!"
+    
     elif message == "countdown":
         lines = []
         for number in range(5, 0, -1):
             lines.append(str(number))
         lines.append("Happy New Year!")
         return "\n".join(lines)
+    elif message == "new year":
+        year = datetime.datetime.now().year
+        return f"Happy New Year, Jerry! Welcome to {year}!"
 
     else:
         return random.choice(["That's interesting! Tell me more.", "Really? What else?", "Tell me more about that."])
