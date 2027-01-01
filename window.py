@@ -98,10 +98,17 @@ def toggle_theme():
         window.configure(bg="darkblue")
         chat.config(bg="black", fg="white")
         button_frame.configure(bg="darkblue")
+        status.config(bg="darkblue", fg="white")
     else:
         window.configure(bg="lightgray")
         chat.config(bg="white", fg="black")
         button_frame.configure(bg="lightgray")
+        status.config(bg="lightgray", fg="black")
+
+def tick():
+    now = datetime.datetime.now().strftime("%I:%M:%S %p")
+    status.config(text="Ready - " + now)
+    window.after(1000, tick)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -186,4 +193,5 @@ status = tk.Label(window, text="Ready", bg="darkblue", fg="white", anchor="w")
 status.pack(fill="x")
 
 window.protocol("WM_DELETE_WINDOW", on_close)
+tick()
 window.mainloop()
