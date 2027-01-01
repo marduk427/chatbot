@@ -4,17 +4,23 @@ from brain import name
 
 def send():
     message = entry.get()
+    if not message.strip():
+        return
     chat.config(state="normal")
-    chat.insert(tk.END, "You: " + message + "\n")
+    chat.insert(tk.END, "You: ", "you")
+    chat.insert(tk.END, message + "\n")
     bot_reply = get_reply(message)
-    chat.insert(tk.END, "Bot: " + bot_reply + "\n")
+    chat.insert(tk.END, "Bot: ", "bot")
+    chat.insert(tk.END, bot_reply + "\n")
     chat.config(state="disabled")
     entry.delete(0, tk.END)
     chat.see(tk.END)
+    
 def clear_chat():
     chat.config(state="normal")
     chat.delete("1.0", tk.END)
     chat.config(state="disabled")
+
 def get_greeting():
     if name:
         return "Welcome back, " + name.title() + "! Type 'help' to see what I can do."
@@ -52,6 +58,9 @@ button.pack(side="left", padx=5)
 
 clear_button = tk.Button(button_frame, text="Clear", command=clear_chat, bg="red", font=("Arial", 12))
 clear_button.pack(side="left", padx=5)
+
+chat.tag_config("you", foreground="gold")
+chat.tag_config("bot", foreground="lightblue")
 
 entry.bind("<Return>", lambda event: send())
 window.mainloop()
