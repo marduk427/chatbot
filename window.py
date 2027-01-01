@@ -1,4 +1,6 @@
 import random
+import json
+import os
 import tkinter as tk
 from tkinter import messagebox
 import datetime
@@ -11,6 +13,15 @@ font_size = 12
 dark = True
 typing = False
 
+if os.path.exists("settings.json"):
+    with open("settings.json", "r") as file:
+        settings = json.load(file)
+    font_size = settings.get("font_size", 12)
+    dark = settings.get("dark", True)
+
+def save_settings():
+    with open("settings.json", "w") as file:
+        json.dump({"font_size": font_size, "dark": dark}, file)
 
 def send():
     global history, history_index, typing
@@ -36,7 +47,7 @@ def get_greeting():
     if name:
         return "Welcome back, " + name.title() + "! Type 'help' to see what I can do."
     return "Hello! Type 'help' to see what I can do."
-    
+
 def clear_chat():
     chat.config(state="normal")
     chat.delete("1.0", tk.END)
@@ -64,6 +75,7 @@ def recall(event):
         else:
             history_index = len(history)
             entry.delete(0, tk.END)
+
 def show_reply(message):
     global typing
     typing = False
@@ -87,6 +99,7 @@ def bigger_font():
         font_size += 1
         chat.config(font=("Arial", font_size))
         entry.config(font=("Arial", font_size))
+        save_settings()
 
 def smaller_font():
     global font_size
@@ -94,6 +107,7 @@ def smaller_font():
         font_size -= 1
         chat.config(font=("Arial", font_size))
         entry.config(font=("Arial", font_size))
+        save_settings()
 
 def toggle_theme():
     global dark
@@ -108,13 +122,15 @@ def toggle_theme():
         chat.config(bg="white", fg="black")
         button_frame.configure(bg="lightgray")
         status.config(bg="lightgray", fg="black")
+    save_settings()
 
 def tick():
     now = datetime.datetime.now().strftime("%I:%M:%S %p")
-    status.config(text="Ready - " + now)
-    window.after(1000, tick)
     if typing:
         status.config(text="Bot is typing... " + now)
+    else:
+        status.config(text="Ready - " + now)
+    window.after(1000, tick)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
@@ -127,12 +143,11 @@ chat_frame.pack(fill="both", expand=True)
 scrollbar = tk.Scrollbar(chat_frame)
 scrollbar.pack(side="right", fill="y")
 
-chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", 12), state="disabled", yscrollcommand=scrollbar.set, wrap="word")
+chat = tk.Text(chat_frame, width=50, height=20, bg="black", fg="white", font=("Arial", font_size), state="disabled", yscrollcommand=scrollbar.set, wrap="word")
 chat.pack(side="left", fill="both", expand=True)
 
 scrollbar.config(command=chat.yview)
 
-import os
 old = ""
 if os.path.exists("chat_log.txt"):
     with open("chat_log.txt", "r") as file:
@@ -147,7 +162,7 @@ else:
     chat.config(state="disabled")
 chat.see(tk.END)
 
-entry = tk.Entry(window, width=40, font=("Arial", 12))
+entry = tk.Entry(window, width=40, font=("Arial", font_size))
 entry.pack(fill="x", padx=5)
 entry.focus()
 
@@ -197,6 +212,12 @@ entry.bind("<Down>", recall)
 
 status = tk.Label(window, text="Ready", bg="darkblue", fg="white", anchor="w")
 status.pack(fill="x")
+
+if not dark:
+    window.configure(bg="lightgray")
+    chat.config(bg="white", fg="black")
+    button_frame.configure(bg="lightgray")
+    status.config(bg="lightgray", fg="black")
 
 window.protocol("WM_DELETE_WINDOW", on_close)
 tick()
