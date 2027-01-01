@@ -7,6 +7,7 @@ from brain import name
 
 history = []
 history_index = 0
+font_size = 12
 
 
 def send():
@@ -73,6 +74,19 @@ def on_close():
     save_chat()
     window.destroy()
 
+def bigger_font():
+    global font_size
+    font_size += 1
+    chat.config(font=("Arial", font_size))
+    entry.config(font=("Arial", font_size))
+
+def smaller_font():
+    global font_size
+    if font_size > 8:
+        font_size -= 1
+        chat.config(font=("Arial", font_size))
+        entry.config(font=("Arial", font_size))
+
 
 
 window = tk.Tk()
@@ -137,6 +151,12 @@ clear_button.pack(side="left", padx=5)
 
 save_button = tk.Button(button_frame, text="Save", command=save_chat, bg="green", font=("Arial", 12))
 save_button.pack(side="left", padx=5)
+
+bigger_button = tk.Button(button_frame, text="A+", command=bigger_font, bg="gold", font=("Arial", 12))
+bigger_button.pack(side="left", padx=5)
+
+smaller_button = tk.Button(button_frame, text="A-", command=smaller_font, bg="gold", font=("Arial", 12))
+smaller_button.pack(side="left", padx=5)
 
 chat.tag_config("you", foreground="gold")
 chat.tag_config("bot", foreground="lightblue")
