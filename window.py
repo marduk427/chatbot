@@ -20,13 +20,10 @@ def send():
     chat.insert(tk.END, "[" + date + " " + now + "] ", "time")
     chat.insert(tk.END, "You: ", "you")
     chat.insert(tk.END, message + "\n")
-    bot_reply = get_reply(message)
-    chat.insert(tk.END, "[" + date + " " + now + "] ", "time")
-    chat.insert(tk.END, "Bot: ", "bot")
-    chat.insert(tk.END, bot_reply + "\n")
     chat.config(state="disabled")
     entry.delete(0, tk.END)
     chat.see(tk.END)
+    window.after(600, lambda: show_reply(message))
     
 def clear_chat():
     chat.config(state="normal")
@@ -60,6 +57,15 @@ def recall(event):
         else:
             history_index = len(history)
             entry.delete(0, tk.END)
+def show_reply(message):
+    chat.config(state="normal")
+    now = datetime.datetime.now().strftime("%I:%M %p")
+    date = datetime.datetime.now().strftime("%Y-%m-%d")
+    chat.insert(tk.END, "[" + date + " " + now + "] ", "time")
+    chat.insert(tk.END, "Bot: ", "bot")
+    chat.insert(tk.END, get_reply(message) + "\n")
+    chat.config(state="disabled")
+    chat.see(tk.END)
 
 window = tk.Tk()
 window.title("Jerry's Chatbot")
