@@ -1,3 +1,4 @@
+import random
 import tkinter as tk
 import datetime
 from brain import get_reply
@@ -23,7 +24,7 @@ def send():
     chat.config(state="disabled")
     entry.delete(0, tk.END)
     chat.see(tk.END)
-    window.after(600, lambda: show_reply(message))
+    window.after(random.randint(400, 1200), lambda: show_reply(message))
     
 def clear_chat():
     chat.config(state="normal")
@@ -94,6 +95,15 @@ entry.focus()
 
 button_frame = tk.Frame(window, bg="darkblue")
 button_frame.pack()
+
+menu_bar = tk.Menu(window)
+file_menu = tk.Menu(menu_bar, tearoff=0)
+file_menu.add_command(label="Save Chat", command=save_chat)
+file_menu.add_command(label="Clear Chat", command=clear_chat)
+file_menu.add_separator()
+file_menu.add_command(label="Exit", command=window.destroy)
+menu_bar.add_cascade(label="File", menu=file_menu)
+window.config(menu=menu_bar)
 
 button = tk.Button(button_frame, text="Send", command=send, bg="gold", font=("Arial", 12))
 button.pack(side="left", padx=5)
