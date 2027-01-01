@@ -1,5 +1,6 @@
 import random
 import tkinter as tk
+from tkinter import messagebox
 import datetime
 from brain import get_reply
 from brain import name
@@ -103,6 +104,12 @@ file_menu.add_command(label="Clear Chat", command=clear_chat)
 file_menu.add_separator()
 file_menu.add_command(label="Exit", command=window.destroy)
 menu_bar.add_cascade(label="File", menu=file_menu)
+help_menu = tk.Menu(menu_bar, tearoff=0)
+help_menu.add_command(label="Help", command=lambda: show_reply("help"))
+menu_bar.add_cascade(label="Help", menu=help_menu)
+about_menu = tk.Menu(menu_bar, tearoff=0)
+about_menu.add_command(label="About", command=lambda: messagebox.showinfo("About", "Jerry's Chatbot\nVersion 1.0\nCreated by Jerry"))
+menu_bar.add_cascade(label="About", menu=about_menu)
 window.config(menu=menu_bar)
 
 button = tk.Button(button_frame, text="Send", command=send, bg="gold", font=("Arial", 12))
