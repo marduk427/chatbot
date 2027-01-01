@@ -117,11 +117,13 @@ def toggle_theme():
         chat.config(bg="black", fg="white")
         button_frame.configure(bg="darkblue")
         status.config(bg="darkblue", fg="white")
+        chat_frame.configure(bg="darkblue")
     else:
         window.configure(bg="lightgray")
         chat.config(bg="white", fg="black")
         button_frame.configure(bg="lightgray")
         status.config(bg="lightgray", fg="black")
+        chat_frame.configure(bg="lightgray")
     save_settings()
 
 def tick():
@@ -218,7 +220,7 @@ if not dark:
     chat.config(bg="white", fg="black")
     button_frame.configure(bg="lightgray")
     status.config(bg="lightgray", fg="black")
-
+    chat_frame.configure(bg="lightgray")
 window.protocol("WM_DELETE_WINDOW", on_close)
 tick()
 window.mainloop()
