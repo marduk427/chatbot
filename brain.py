@@ -273,6 +273,15 @@ def get_reply(message):
             for vowel in "aeiou":
                 total += text.count(vowel)
             return(f"{total} vowels.")
+
+    elif message.startswith("unique "):
+            text = message[7:]
+            words = text.split()
+            return(f"{len(words)} words, {len(set(words))} unique words.")
+
+    elif message.startswith("alphabetize "):
+            words = message[12:].split()
+            return "Alphabetized: " + " ".join(sorted(words))
             
     elif message in learned:
         return learned[message]
@@ -360,7 +369,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]"
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]\n- unique [word1] [word2]...\n- alphabetize [word1] [word2]..."
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
