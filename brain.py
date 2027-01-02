@@ -407,6 +407,15 @@ def get_reply(message):
                 return("Try it like this: any odd 2 3 6")
             else:
                 return "Yes" if any(number % 2 != 0 for number in numbers) else "No"
+
+    elif message.startswith("lengths "):
+            words = message[8:].split()
+            lengths = {word: len(word) for word in words}
+            return "\n".join(f"{word}: {length}" for word, length in lengths.items())
+    elif message.startswith("last letter "):
+            words = message[12:].split()
+            filtered_words = [word for word in words if word]
+            return " ".join(sorted(filtered_words, key=lambda word: word[-1]))
     
     elif message in learned:
         return learned[message]
@@ -494,7 +503,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]\n- unique [word1] [word2]...\n- alphabetize [word1] [word2]...\n- double [number]: doubles until it passes 1000\n- power [number]: gives (squared), (cubed)\n- even or odd [number]\n- fizzbuzz\n- evens [1 to 10]\n- odds [1 to 10]\n- stars\n- stars down\n- censor [pizza]\n- initials [name]\n- longest [word1] [word2]...\n- shortest [word1] [word2]...\n- abs [number]\n- share [total] [number of people]\n- all even [number1] [number2]...\n- any odd [number1] [number2]..."
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]\n- unique [word1] [word2]...\n- alphabetize [word1] [word2]...\n- double [number]: doubles until it passes 1000\n- power [number]: gives (squared), (cubed)\n- even or odd [number]\n- fizzbuzz\n- evens [1 to 10]\n- odds [1 to 10]\n- stars\n- stars down\n- censor [pizza]\n- initials [name]\n- longest [word1] [word2]...\n- shortest [word1] [word2]...\n- abs [number]\n- share [total] [number of people]\n- all even [number1] [number2]...\n- any odd [number1] [number2]...\n- lengths [word1] [word2]...\n- last letter [text]"
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
