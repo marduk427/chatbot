@@ -157,6 +157,16 @@ def get_reply(message):
             return f"The smallest number is: {smallest}"
         except ValueError:
             return "Please provide valid numbers."
+    elif message.startswith("password "):
+        parts = message.split()
+        try:
+            length = int(parts[1])
+        except (ValueError, IndexError):
+            return "Please specify a valid length for the password."
+        else:
+            characters = "abcdefghijklmnopqrstuvwxyz0123456789"
+            password = "".join(random.choice(characters) for _ in range(length))
+            return f"Here's your random password: {password}"
     elif message in learned:
         return learned[message]
     elif "hello" in message:
