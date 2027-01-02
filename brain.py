@@ -137,6 +137,26 @@ def get_reply(message):
             return f"The average is: {avg}"
         except ValueError:
             return "Please provide valid numbers."
+    elif message.startswith("biggest "):
+        numbers = message[8:].split()
+        try:
+            numbers = [float(num) for num in numbers]
+            if not numbers:
+                return "Please provide some numbers to find the biggest."
+            biggest = max(numbers)
+            return f"The biggest number is: {biggest}"
+        except ValueError:
+            return "Please provide valid numbers."
+    elif message.startswith("smallest "):
+        numbers = message[9:].split()
+        try:
+            numbers = [float(num) for num in numbers]
+            if not numbers:
+                return "Please provide some numbers to find the smallest."
+            smallest = min(numbers)
+            return f"The smallest number is: {smallest}"
+        except ValueError:
+            return "Please provide valid numbers."
     elif message in learned:
         return learned[message]
     elif "hello" in message:
@@ -223,7 +243,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ..."
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ..."
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
