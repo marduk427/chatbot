@@ -349,6 +349,15 @@ def get_reply(message):
             for row in range(5, 0, -1):
                 lines.append("*" * row)
             return "\n" + "\n".join(lines)
+
+    elif message.startswith("censor "):
+            text = message[7:]
+            return(text.replace("pizza", "*****"))
+
+    elif message.startswith("initials "):
+            words = message[9:].split()
+            letters = [word[0].upper() for word in words if word]
+            return ''.join(letters)
     
     elif message in learned:
         return learned[message]
@@ -436,7 +445,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]\n- unique [word1] [word2]...\n- alphabetize [word1] [word2]...\n- double [number]: doubles until it passes 1000\n- power [number]: gives (squared), (cubed)\n- even or odd [number]\n- fizzbuzz\n- evens [1 to 10]\n- odds [1 to 10]\n- stars\n- stars down"
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]\n- squares [number1] [number2] ...\n- cubes [number1] [number2] ...\n- factorial [number]\n- fib [number]\n- palindrome check [word]\n- vowels [text]\n- unique [word1] [word2]...\n- alphabetize [word1] [word2]...\n- double [number]: doubles until it passes 1000\n- power [number]: gives (squared), (cubed)\n- even or odd [number]\n- fizzbuzz\n- evens [1 to 10]\n- odds [1 to 10]\n- stars\n- stars down\n- censor [pizza]\n- initials [name]"
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
