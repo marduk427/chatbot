@@ -698,9 +698,9 @@ while True:
         try:
             number = int(parts[1])
         except (ValueError, IndexError):
-            print("Bot: Try it like thise: fib 7")
+            print("Bot: Try it like this: fib 7")
         else:
-            print(f"Bot: fib({(number)}) = {fibonacci(number)}")
+            print(f"Bot: Fibonacci number {number} is {fibonacci(number)}")
     elif message == "joke online":
         try:
             reply = requests.get("https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode", timeout=5)
