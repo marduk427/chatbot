@@ -31,6 +31,12 @@ def save_memory():
     with open("window_memory.json", "w") as file:
         json.dump({"name": name, "favorite_game": favorite_game, "favorite_food": favorite_food, "favorite_campground": favorite_campground, "wins": wins, "losses": losses,"learned": learned, "todos": todos}, file)
 
+def fahrenheit_to_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+def celsius_to_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
 def get_reply(message):
     global name, favorite_game, favorite_food, favorite_campground, wins, losses, secret_number, guesses
     message = message.lower()
@@ -190,6 +196,24 @@ def get_reply(message):
             for count in range(1, 11):
                 lines.append(f"{number} x {count} = {number * count}")
             return "\n".join(lines)
+    elif message.startswith("convert "):
+        parts = message.split()
+        if len(parts) != 3:
+            return "Please provide both degrees and unit like convert 72 f"
+        try:
+            degrees = float(parts[1])
+        except ValueError:
+            return "Please provide a valid number like convert 72 f"
+        else:
+                if parts[2].lower() == "f":
+                    celsius = round(fahrenheit_to_celsius(degrees), 1)
+                    return f"{degrees}°F is {celsius:.1f}°C"
+                elif parts[2].lower() == "c":
+                    fahrenheit = round(celsius_to_fahrenheit(degrees), 1)
+                    return f"{degrees}°C is {fahrenheit:.1f}°F"
+                else:
+                    return "Please specify 'f' for Fahrenheit or 'c' for Celsius."
+
     elif message in learned:
         return learned[message]
     elif "hello" in message:
@@ -276,7 +300,7 @@ def get_reply(message):
         text = message [8:]
         return str(text[::-1])
     elif message == "help":
-        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]"
+        return "Here's what I can do:\n- Say hello / how are you\n- My name is [name] / what is my name\n- camping / pizza and camping\n- lunar\n- My favorite game/food/campground is [x]\n- What do you know about me\n- Magic 8 ball [question]\n- Joke / joke online / online joke / fact online /online fact\n- Flip a coin / roll a die\n- Rock, paper, or scissors / score\n- Guessing game\n- What time / what day\n- Calculate [number] [operator] [number]\n- Reverse [text]\n- Teach [question] = [answer]\n- Show learned / forget learned [question]\n- Add todo [task] / show todos / remove todo [number]\n- Sort todos / shuffle todos / clear todos\n- Bye\n- countdown\n- new year\n- pick [option1], [option2], ...\n- shout [text]\n- count [text]\n- repeat [text] [number]\n- average [number1] [number2] ...\n- biggest [number1] [number2] ...\n- smallest [number1] [number2] ...\n- password [length]\n- tip [bill amount] [tip percentage]\n- table [number]\n- convert [degrees] [f/c]"
     elif message == "what do you know about me":
         lines = ["here's what I know about you:"]
         if name:
